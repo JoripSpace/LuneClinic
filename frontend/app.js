@@ -30,30 +30,55 @@ load('events').then(items=>{
   $('#offers').append(card)
  })
 }).catch(()=>unavailable('#offers'))
+function pick(category){
+ const field=$('[name=interest]')
+ if(field&&[...field.options].some(o=>o.value===category))field.value=category
+}
+function photo(src){
+ const image=node('img','')
+ image.src=src
+ image.alt=''
+ image.loading='lazy'
+ return image
+}
+function priceTag(price){
+ const tag=node('p','','price')
+ const m=price.match(/^(.*?)\s*([\d,.]+)\s*(원.*)$/)
+ if(!m){tag.textContent=price;return tag}
+ if(m[1])tag.append(node('span',m[1]+' '))
+ tag.append(node('b',m[2]),node('span',m[3]))
+ return tag
+}
 load('treatments').then(items=>{
- const filters=$('#filters')
- const cards=$('#cards')
- for(const category of new Set(['전체',...items.map(item=>item.category).filter(Boolean)])){
-  const button=node('button',category)
-  filters.append(button)
+ const list=$('#filters')
+ const view=$('#cards')
+ const looks=$('#looks').content.children
+ items.forEach((item,i)=>{
+  const [text,price='']=item.excerpt.split('|').map(s=>s.trim())
+  const src=looks[i%looks.length].src
+  const button=node('button','')
+  button.type='button'
+  button.append(photo(src),node('span',item.title))
   button.onclick=()=>{
-   for(const b of filters.children)b.setAttribute('aria-pressed',b===button)
-   cards.replaceChildren()
-   for(const item of items.filter(i=>category==='전체'||category===i.category)){
-    const [text,price]=item.excerpt.split('|')
-    const card=node('article','')
-    const link=node('a','상담 신청 ↗')
-    link.href='#consult'
-    link.onclick=()=>{
-     const field=$('[name=interest]')
-     if(field&&[...field.options].some(o=>o.value===item.category))field.value=item.category
-    }
-    card.append(node('small',item.category),node('h3',item.title),node('p',text),node('strong',price||''),link)
-    cards.append(card)
-   }
+   for(const b of list.children)b.setAttribute('aria-pressed',b===button)
+   const link=node('a','상담 신청 →')
+   link.href='#consult'
+   link.onclick=()=>pick(item.category)
+   const panel=node('div','','panel')
+   panel.append(node('small',item.category),node('h3',item.title),node('p',text),link)
+   view.replaceChildren(photo(src),panel)
   }
- }
- filters.firstChild.click()
+  list.append(button)
+  if(price){
+   const card=node('article','')
+   const bar=node('div','','bar')
+   bar.append(node('h3',item.title),priceTag(price))
+   card.append(photo(src),bar)
+   $('#price-list').append(card)
+  }
+ })
+ $('#prices').hidden=!$('#price-list').children.length
+ list.firstChild?.click()
 }).catch(()=>unavailable('#cards'))
 load('clinic').then(items=>{
  for(const id of ['doctor','space','location']){
@@ -62,6 +87,7 @@ load('clinic').then(items=>{
   const target=$('#'+id+'>div:last-child')
   if(id!=='location')target.append(node('div',item.category,'eyebrow'))
   target.append(node(id==='location'?'h3':'h2',item.title),node('p',item.excerpt.replaceAll(' / ','\n')))
+  if(id==='location')$('#hours').textContent=item.excerpt.replaceAll(' / ','\n')
  }
 }).catch(()=>['doctor','space','location'].forEach(id=>unavailable('#'+id+'>div:last-child')))
 load('reviews').then(items=>{
@@ -113,4 +139,3 @@ load('consultation').then(data=>{
   finally{btn.disabled=false}
  }
 }).catch(()=>$('#notice').textContent='현재 온라인 상담 신청을 받지 않습니다.')
-
