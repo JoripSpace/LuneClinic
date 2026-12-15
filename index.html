@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>루네의원 ㅣ LUNE CLINIC</title><link rel="stylesheet" href="/site.css"><script src="/app.js" defer></script></head>
+<body id="top">
+<header><a href="#top" class="logo">LUNE<span>CLINIC</span></a>
+<nav id="links"><a href="#events">이벤트</a><a href="#treatments">시술 안내</a><a href="#doctor">의료진</a><a href="#space">병원 소개</a><a href="#location">오시는 길</a></nav>
+<a href="#consult" class="pill">상담 신청 <span>↗</span></a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="메뉴 열기">☰</button></header>
+<main>
+<div class="hero"><img src="/hero.webp" alt="" fetchpriority="high"><div class="intro">
+<div class="eyebrow">LUNE SKIN CLINIC</div><h1>당신의 피부에 <br>어울리는 빛</h1><p>피부 고민과 생활 습관을 함께 살피는<br>루네의 1:1 맞춤 상담</p>
+<a class="pill" href="#consult">상담 신청하기 <span>→</span></a></div></div>
+<section id="events"><div class="eyebrow">Special offers</div><h2>이달의 이벤트</h2>
+<div class="grid" id="offers"></div></section>
+<section id="treatments"><div class="eyebrow">Treatments</div><h2>피부 고민별 시술</h2>
+<div id="filters"></div><div id="cards" class="grid"></div></section>
+<section id="doctor" class="feature"><img src="/doctor.webp" loading="lazy" alt="의료진 소개 이미지"><div></div></section>
+<section id="reviews" hidden><div class="eyebrow">Before &amp; After</div><h2>시술 전후와 후기</h2><div class="grid"></div></section>
+<section id="space" class="feature"><img src="/lobby.webp" loading="lazy" alt="루네의원 대기실"><div></div></section>
+<section id="location"><div class="eyebrow">Visit us</div><h2>오시는 길 · 진료시간</h2><div></div></section>
+<section id="consult"><div><div class="eyebrow">Consultation</div><h2>상담 신청</h2><p id="notice" role="status">상담 양식을 불러오는 중입니다.</p></div><form hidden><div id="fields"></div><label class="check"><input type="checkbox" required id="consent"><span></span></label><button class="pill">상담 신청하기 <span>→</span></button><p role="status" id="result"></p></form></section>
+</main><footer><a href="#top" class="logo">LUNE<span>CLINIC</span></a><p>루네의원　대표 윤서하　사업자등록번호 000-00-00000<br>서울 강남구 도산대로 00, 3층　02-000-0000</p><a href="#top">맨 위로 ↑</a></footer>
+<div class="dock"><a href="#location">진료 안내</a><a href="#consult">상담 신청 ↗</a></div>
+<template id="event"><article><img loading="lazy" alt=""><div><small></small><h3></h3><p></p><a href="#consult">상담 신청 ↗</a></div></article></template>
+<template id="photos"><img src="/serum.webp" alt=""><img src="/silk.webp" alt=""></template>
+</body></html>
+
