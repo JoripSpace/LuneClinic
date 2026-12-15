@@ -14,7 +14,7 @@ function menu(open){
 $('#menu').onclick=()=>menu(!$('#links').classList.contains('show'))
 $('#links').onclick=()=>menu(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const api='https://clinic-cms-example.joripspace.run/api/cms/v1/'
+const api='https://lune-beauty-cms.joripspace.run/api/cms/v1/'
 async function load(key){
  const res=await fetch(api+(key==='consultation'?'forms/consultation':'boards/'+key+'/posts?pageSize=24'))
  if(!res.ok)throw Error(key)
@@ -113,4 +113,3 @@ load('consultation').then(data=>{
   finally{btn.disabled=false}
  }
 }).catch(()=>$('#notice').textContent='현재 온라인 상담 신청을 받지 않습니다.')
-
