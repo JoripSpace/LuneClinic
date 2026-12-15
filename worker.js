@@ -2,7 +2,7 @@ import {Hono} from 'hono'
 import {bodyLimit} from 'hono/body-limit'
 const app=new Hono()
 const assets=ASSETS
-const cms='https://clinic-cms-example.joripspace.run'
+const cms='https://lune-beauty-cms.joripspace.run'
 app.get('/',c=>c.html(PAGE,200,{'Cache-Control':'max-age=0, must-revalidate'}))
 app.get('/api/:key',async c=>{
  const key=c.req.param('key')

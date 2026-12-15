@@ -69,7 +69,7 @@ load('reviews').then(items=>{
   const card=node('article','')
   if(item.imageKey){
    const image=node('img','')
-   image.src='https://clinic-cms-example.joripspace.run/media/'+item.imageKey.split('/').map(encodeURIComponent).join('/')
+   image.src='https://lune-beauty-cms.joripspace.run/media/'+item.imageKey.split('/').map(encodeURIComponent).join('/')
    image.alt=item.imageAlt||item.title
    card.append(image)
   }

@@ -89,3 +89,7 @@ article{padding:24px}
 .feature p,#location p{font-size:17px}
 h2{margin-bottom:24px}
 }
+aside{background:#41312a;color:#fff;text-align:center;padding:8px 14px;font-size:14px}
+aside a{display:inline-block;margin-left:14px;text-decoration:underline;text-underline-offset:3px}
+aside a:hover{color:#ffe0c8}
+@media(max-width:650px){h1 br{display:block}h1{font-size:38px}.hero img{height:75vw}.intro{padding:22px var(--pad) 30px}}
