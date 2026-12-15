@@ -2,6 +2,8 @@
 
 <!-- Add the instructions you want the AI to follow below. JoripSpace preserves this section when updating its managed instructions. Do not include passwords, API keys, or other secrets. -->
 
+Read `cms/AGENTS.md` for JoripCMS ownership and update rules.
+
 <!-- joripspace:start -->
 
 **JoripSpace managed instructions**

@@ -4,3 +4,4 @@ dist/
 .dev.vars
 .wrangler/
 .joripspace/
+frontend/generated.ts
