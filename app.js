@@ -14,8 +14,9 @@ function menu(open){
 $('#menu').onclick=()=>menu(!$('#links').classList.contains('show'))
 $('#links').onclick=()=>menu(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+const api='https://clinic-cms-example.joripspace.run/api/cms/v1/'
 async function load(key){
- const res=await fetch('/api/'+key)
+ const res=await fetch(api+(key==='consultation'?'forms/consultation':'boards/'+key+'/posts?pageSize=24'))
  if(!res.ok)throw Error(key)
  return (await res.json()).data
 }
@@ -103,7 +104,7 @@ load('consultation').then(data=>{
   btn.disabled=true
   $('#result').textContent='접수 중입니다.'
   try{
-   const res=await fetch('/api/consultation',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({version:data.version,consent:$('#consent').checked,values:Object.fromEntries(new FormData(form))})})
+   const res=await fetch(api+'forms/consultation/submissions',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({version:data.version,consent:$('#consent').checked,values:Object.fromEntries(new FormData(form))})})
    if(!res.ok||!(await res.json()).ok)throw Error()
    form.reset()
    key=crypto.randomUUID()
@@ -112,3 +113,4 @@ load('consultation').then(data=>{
   finally{btn.disabled=false}
  }
 }).catch(()=>$('#notice').textContent='현재 온라인 상담 신청을 받지 않습니다.')
+
