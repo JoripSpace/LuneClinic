@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "slug": "lune-beauty-clinic",
+  "name": "루네의원",
+  "version": "1.0.0",
+  "description": "시술 안내와 가격, 이벤트, 의료진 소개, 상담 신청을 JoripCMS에서 관리하는 피부과·뷰티클리닉 홈페이지입니다.",
+  "category": "business",
+  "source_root": ".",
+  "default_ref": "main",
+  "manifest_path": "joripspace-template.json"
+}

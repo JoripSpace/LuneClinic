@@ -14,7 +14,7 @@ function menu(open){
 $('#menu').onclick=()=>menu(!$('#links').classList.contains('show'))
 $('#links').onclick=()=>menu(false)
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const api='https://clinic-cms-example.joripspace.run/api/cms/v1/'
+const api='/api/cms/v1/'
 async function load(key){
  const res=await fetch(api+(key==='consultation'?'forms/consultation':'boards/'+key+'/posts?pageSize=24'))
  if(!res.ok)throw Error(key)
@@ -70,7 +70,7 @@ load('reviews').then(items=>{
   const card=node('article','')
   if(item.imageKey){
    const image=node('img','')
-   image.src='https://clinic-cms-example.joripspace.run/media/'+item.imageKey.split('/').map(encodeURIComponent).join('/')
+   image.src='/media/'+item.imageKey.split('/').map(encodeURIComponent).join('/')
    image.alt=item.imageAlt||item.title
    card.append(image)
   }

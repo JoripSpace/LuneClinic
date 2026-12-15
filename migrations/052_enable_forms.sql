@@ -1,0 +1,1 @@
+UPDATE site_settings SET setting_value=json_insert(setting_value,'$[#]','forms'),updated_at=unixepoch()*1000 WHERE setting_key='enabled_modules' AND NOT EXISTS(SELECT 1 FROM json_each(setting_value) WHERE value='forms');
