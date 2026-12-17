@@ -1,7 +1,7 @@
 export const cmsConfig = {
   id: 'lune-beauty-clinic',
-  name: 'LUNE · JoripCMS',
-  adminTitle: 'LUNE · JoripCMS',
+  name: 'JORIP · JoripCMS',
+  adminTitle: 'JORIP · JoripCMS',
   adminDescription: '홈페이지 운영 및 콘텐츠 관리',
   adminBaseUrl: 'https://lune-beauty-clinic.joripspace.run/admin',
   emailDomain: 'lune-beauty-clinic.joripspace.run',

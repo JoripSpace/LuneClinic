@@ -29,7 +29,7 @@ test('관리자 체험은 JoripCMS 조회 계정으로 가상 상담을 읽고 �
     assert.doesNotMatch(forms,/양식 추가/)
     assert.equal((await request('/admin/boards/events')).status,200)
     const detail = await (await request('/admin/forms/submissions/'+id)).text()
-    assert.match(detail,/루네 고객 A/)
+    assert.match(detail,/조립의원 고객 A/)
     assert.doesNotMatch(detail,/data-submission-form/)
     assert.equal((await request('/api/admin/forms/submissions/'+id,'POST',{status:'completed'})).status,404)
     assert.equal((await request('/api/admin/logout','POST')).status,200)
